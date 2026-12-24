@@ -274,73 +274,189 @@
 
 
 <!-- CALCULATOR INTRODUCTION -->
+
+<!-- MORTGAGE CALCULATOR -->
 <section id="calculator" class="bg-[#F0EDE5] px-6 py-24">
 
-    <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+    <div class="mx-auto max-w-7xl">
 
-        <div>
+        <div class="mx-auto max-w-2xl text-center">
 
             <p class="text-xs font-bold tracking-[0.25em] text-[#A98239]">
-                PLAN WITH CONFIDENCE
+                MORTGAGE CALCULATOR
             </p>
 
-            <h2 class="mt-5 text-3xl font-semibold leading-tight md:text-4xl">
-                Know what your future home could cost.
+            <h2 class="mt-5 text-3xl font-semibold md:text-4xl">
+                Plan your mortgage with confidence.
             </h2>
 
-            <p class="mt-6 leading-8 text-slate-600">
-                Use our mortgage calculator to estimate monthly
-                payments based on your loan amount, interest rate
-                and repayment period.
+            <p class="mt-5 leading-7 text-slate-600">
+                Adjust your loan details and instantly calculate
+                your estimated monthly mortgage payments.
             </p>
-
-            <a href="#contact"
-               class="mt-8 inline-block rounded-lg bg-[#101F35] px-7 py-4 font-semibold text-white transition hover:bg-[#233D5F]">
-                Get Started →
-            </a>
 
         </div>
 
-        <div class="rounded-2xl bg-white p-8 shadow-xl">
+        <div class="mx-auto mt-14 grid max-w-5xl overflow-hidden rounded-3xl bg-white shadow-xl md:grid-cols-2">
 
-            <p class="text-sm font-semibold text-slate-500">
-                MORTGAGE PLANNING
-            </p>
+            <!-- INPUTS -->
+            <div class="p-8 md:p-10">
 
-            <h3 class="mt-3 text-2xl font-bold">
-                Take the first step.
-            </h3>
+                <h3 class="text-xl font-bold">Loan details</h3>
 
-            <div class="mt-8 space-y-5">
+                <p class="mt-2 text-sm text-slate-500">
+                    Enter your preferred mortgage details.
+                </p>
 
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <span class="text-sm text-slate-500">Mortgage amount</span>
-                    <span class="font-semibold">Your loan</span>
-                </div>
+                <form id="mortgageForm" class="mt-8 space-y-7">
 
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <span class="text-sm text-slate-500">Interest rate</span>
-                    <span class="font-semibold">Annual rate</span>
-                </div>
+                    <div>
+                        <label for="loanAmount"
+                               class="mb-2 block text-sm font-semibold">
+                            Loan amount (₹)
+                        </label>
 
-                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
-                    <span class="text-sm text-slate-500">Loan duration</span>
-                    <span class="font-semibold">In years</span>
-                </div>
+                        <input
+                            type="number"
+                            id="loanAmount"
+                            value="3000000"
+                            min="1"
+                            max="1000000000"
+                            step="10000"
+                            required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
+                        >
+
+                        <p class="mt-2 text-xs text-slate-400">
+                            Example: ₹30,00,000
+                        </p>
+                    </div>
+
+                    <div>
+                        <label for="interestRate"
+                               class="mb-2 block text-sm font-semibold">
+                            Annual interest rate (%)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="interestRate"
+                            value="8.5"
+                            min="0"
+                            max="100"
+                            step="0.1"
+                            required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="loanTenure"
+                               class="mb-2 block text-sm font-semibold">
+                            Loan tenure (years)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="loanTenure"
+                            value="20"
+                            min="1"
+                            max="50"
+                            step="1"
+                            required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
+                        >
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="w-full rounded-xl bg-[#101F35] py-4 font-semibold text-white transition hover:bg-[#233D5F] hover:shadow-lg"
+                    >
+                        Calculate Monthly EMI →
+                    </button>
+
+                </form>
 
             </div>
 
-            <p class="mt-7 text-xs leading-6 text-slate-400">
-                This is a preview. An interactive mortgage
-                calculator will be implemented separately.
-            </p>
+            <!-- RESULTS -->
+            <div class="flex flex-col justify-center bg-[#101F35] p-8 text-white md:p-10">
+
+                <p class="text-sm font-medium text-slate-400">
+                    YOUR ESTIMATED MONTHLY EMI
+                </p>
+
+                <h3 id="emiResult"
+                    class="mt-4 text-4xl font-bold text-[#D6B46A] md:text-5xl">
+                    ₹26,035
+                </h3>
+
+                <p class="mt-3 text-sm text-slate-400">
+                    Estimated monthly payment
+                </p>
+
+                <div class="mt-10 space-y-6 border-t border-white/10 pt-8">
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-sm text-slate-400">
+                            Loan principal
+                        </span>
+
+                        <span id="principalResult" class="font-semibold">
+                            ₹30,00,000
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-sm text-slate-400">
+                            Total interest
+                        </span>
+
+                        <span id="interestResult" class="font-semibold">
+                            ₹32,48,327
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-sm text-slate-400">
+                            Total repayment
+                        </span>
+
+                        <span id="totalResult" class="font-semibold">
+                            ₹62,48,327
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-sm text-slate-400">
+                            Loan duration
+                        </span>
+
+                        <span id="tenureResult" class="font-semibold">
+                            20 years
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="mt-10 rounded-xl border border-[#D6B46A]/20 bg-[#D6B46A]/10 p-5">
+
+                    <p class="text-sm leading-6 text-slate-300">
+                        This is an illustrative estimate, not a
+                        loan offer or approval. Actual payments
+                        may vary depending on lender terms,
+                        fees and other charges.
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
 </section>
-
 
 <!-- CALL TO ACTION -->
 <section class="bg-[#101F35] px-6 py-20 text-center text-white">
