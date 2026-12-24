@@ -25,6 +25,12 @@ urlpatterns = [
 
     # Public website
     path('', include('website.urls')),
+
+    # Customer accounts
+    path("accounts/", include("accounts.urls")),
+
+    # REST API
+    path("api/", include("mortgages.api_urls")),
 ]
 
 

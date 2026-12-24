@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Account | KMV{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen bg-[#F0EDE5] px-6 py-16">
+
+    <div class="mx-auto max-w-xl rounded-3xl bg-white p-8 shadow-xl md:p-12">
+
+        <div class="text-center">
+
+            <h1 class="text-3xl font-bold text-[#101F35]">
+                Create your account
+            </h1>
+
+            <p class="mt-3 text-sm text-slate-500">
+                Start your mortgage journey with KMV.
+            </p>
+
+        </div>
+
+        <form method="POST" class="mt-10 space-y-5">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+
+                    {% if field.help_text %}
+                        <div class="mt-2 text-xs leading-5 text-slate-400">
+                            {{ field.help_text|safe }}
+                        </div>
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit"
+                class="w-full rounded-xl bg-[#101F35] py-4 font-semibold text-white transition hover:bg-[#233D5F]">
+                Create Account →
+            </button>
+
+        </form>
+
+        <p class="mt-8 text-center text-sm text-slate-500">
+            Already have an account?
+
+            <a href="{% url 'login' %}"
+               class="font-semibold text-[#A98239] hover:underline">
+                Login
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

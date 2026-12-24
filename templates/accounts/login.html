@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Login | KMV{% endblock %}
+
+{% block content %}
+
+<section class="min-h-screen bg-[#F0EDE5] px-6 py-20">
+
+    <div class="mx-auto max-w-md rounded-3xl bg-white p-8 shadow-xl md:p-12">
+
+        <div class="text-center">
+
+            <h1 class="text-3xl font-bold text-[#101F35]">
+                Welcome back
+            </h1>
+
+            <p class="mt-3 text-sm text-slate-500">
+                Login to access your KMV account.
+            </p>
+
+        </div>
+
+        <form method="POST" class="mt-10 space-y-6">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="rounded-lg bg-red-50 p-3 text-sm text-red-600">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div>
+
+                    <label class="mb-2 block text-sm font-semibold text-slate-700">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit"
+                class="w-full rounded-xl bg-[#101F35] py-4 font-semibold text-white transition hover:bg-[#233D5F]">
+                Login to KMV →
+            </button>
+
+        </form>
+
+        <p class="mt-8 text-center text-sm text-slate-500">
+            Don't have an account?
+
+            <a href="{% url 'register' %}"
+               class="font-semibold text-[#A98239] hover:underline">
+                Register
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

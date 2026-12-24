@@ -1,3 +1,19 @@
-from django.shortcuts import render
+from rest_framework import viewsets
+from rest_framework.permissions import AllowAny
 
-# Create your views here.
+from .models import MortgageProduct
+from .serializers import MortgageProductSerializer
+from .permissions import IsAdminOrReadOnly
+
+
+class MortgageProductViewSet(viewsets.ModelViewSet):
+
+    serializer_class = MortgageProductSerializer
+    permission_classes = [IsAdminOrReadOnly]
+
+    def get_queryset(self):
+
+        if self.request.user.is_staff:
+            return MortgageProduct.objects.all()
+
+        return MortgageProduct.objects.filter(is_active=True)
