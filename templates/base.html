@@ -11,36 +11,119 @@
     <title>{% block title %}Keesha Mortgage Vault{% endblock %}</title>
 
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+    {% block extra_css %}{% endblock %}
 </head>
 
-<body>
+<body class="bg-[#F8F7F4] text-slate-900 antialiased">
 
-    <header>
-        <nav class="navbar">
-            <h1>KMV</h1>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-[#101F35] text-white shadow-lg">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-            <div class="nav-links">
-                <a href="/">Home</a>
-                <a href="#">About</a>
-                <a href="#">Mortgage Options</a>
-                <a href="#">Contact</a>
+            <a href="/" class="text-2xl font-bold tracking-tight">
+                KMV<span class="text-[#D6B46A]">.</span>
+            </a>
+
+            <div class="hidden items-center gap-9 text-sm font-medium md:flex">
+                <a href="/" class="text-[#D6B46A]">Home</a>
+                <a href="#about" class="transition hover:text-[#D6B46A]">About</a>
+                <a href="#services" class="transition hover:text-[#D6B46A]">Services</a>
+                <a href="#calculator" class="transition hover:text-[#D6B46A]">Calculator</a>
+                <a href="#contact" class="transition hover:text-[#D6B46A]">Contact</a>
             </div>
+
+            <div class="hidden items-center gap-4 md:flex">
+                <a href="/accounts/login/"
+                   class="text-sm font-medium transition hover:text-[#D6B46A]">
+                    Login
+                </a>
+
+                <a href="/accounts/register/"
+                   class="rounded-lg bg-[#D6B46A] px-5 py-3 text-sm font-semibold text-[#101F35] transition hover:bg-[#E6C985]">
+                    Get Started
+                </a>
+            </div>
+
+            <button id="mobileMenuBtn"
+                    class="text-2xl md:hidden"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                ☰
+            </button>
         </nav>
+
+        <div id="mobileMenu" class="hidden border-t border-white/10 px-6 py-5 md:hidden">
+            <div class="flex flex-col gap-5 text-sm">
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#contact">Contact</a>
+                <a href="/accounts/login/">Login</a>
+                <a href="/accounts/register/" class="text-[#D6B46A]">Get Started</a>
+            </div>
+        </div>
     </header>
 
+    <!-- Main content -->
     <main>
         {% block content %}
         {% endblock %}
     </main>
 
-    <footer>
-        <p>
-            &copy; 2026 Keesha Mortgage Vault.
-            All rights reserved.
-        </p>
+    <!-- Footer -->
+    <footer id="contact" class="bg-[#101F35] text-white">
+
+        <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+
+            <div>
+                <h2 class="text-2xl font-bold">
+                    KMV<span class="text-[#D6B46A]">.</span>
+                </h2>
+
+                <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
+                    Making mortgage advisory services simpler,
+                    clearer and more accessible for everyone.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-[#D6B46A]">Quick Links</h3>
+
+                <div class="mt-5 flex flex-col gap-3 text-sm text-slate-300">
+                    <a href="/" class="hover:text-white">Home</a>
+                    <a href="#about" class="hover:text-white">About Us</a>
+                    <a href="#services" class="hover:text-white">Our Services</a>
+                    <a href="#calculator" class="hover:text-white">Mortgage Calculator</a>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-semibold text-[#D6B46A]">Get in Touch</h3>
+
+                <p class="mt-5 text-sm leading-7 text-slate-400">
+                    Have questions about your mortgage options?
+                    Our advisory team is here to help.
+                </p>
+
+                <a href="#services"
+                   class="mt-4 inline-block text-sm font-semibold text-[#D6B46A]">
+                    Explore our services →
+                </a>
+            </div>
+
+        </div>
+
+        <div class="border-t border-white/10 px-6 py-6 text-center text-xs text-slate-500">
+            © 2026 Keesha Mortgage Vault. All rights reserved.
+        </div>
+
     </footer>
 
     <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
 
 </body>
 </html>

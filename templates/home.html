@@ -1,27 +1,368 @@
+
 {% extends 'base.html' %}
 
-{% block title %}KMV | Tailwind Test{% endblock %}
+{% block title %}Keesha Mortgage Vault | Your Home, Your Future{% endblock %}
 
 {% block content %}
 
-<div class="min-h-screen flex items-center justify-center bg-slate-950">
+<!-- HERO SECTION -->
+<section class="relative overflow-hidden bg-[#101F35] text-white">
 
-    <div class="text-center p-10">
+    <div class="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#D6B46A]/10 blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-32 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
 
-        <h1 class="text-5xl font-bold text-white mb-5">
-            Keesha Mortgage Vault
-        </h1>
+    <div class="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 md:grid-cols-2 md:py-32">
 
-        <p class="text-lg text-slate-400 mb-8">
-            Tailwind CSS is working!
-        </p>
+        <div>
 
-        <button class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-8 py-3 rounded-xl transition duration-300">
-            Explore KMV
-        </button>
+            <span class="inline-block rounded-full border border-[#D6B46A]/30 bg-[#D6B46A]/10 px-4 py-2 text-xs font-semibold tracking-widest text-[#D6B46A]">
+                YOUR FUTURE STARTS HERE
+            </span>
+
+            <h1 class="mt-8 text-5xl font-semibold leading-tight tracking-tight md:text-6xl">
+                Your dream home.
+                <span class="text-[#D6B46A]">Our guidance.</span>
+                Your future.
+            </h1>
+
+            <p class="mt-7 max-w-lg text-base leading-8 text-slate-300">
+                Finding the right mortgage shouldn't be complicated.
+                Explore your options, understand your affordability
+                and take your next step with confidence.
+            </p>
+
+            <div class="mt-10 flex flex-wrap gap-4">
+
+                <a href="#services"
+                   class="rounded-lg bg-[#D6B46A] px-7 py-4 font-semibold text-[#101F35] transition hover:-translate-y-1 hover:bg-[#E6C985]">
+                    Explore Mortgages →
+                </a>
+
+                <a href="#calculator"
+                   class="rounded-lg border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10">
+                    Calculate Affordability
+                </a>
+
+            </div>
+
+            <div class="mt-14 flex flex-wrap gap-8 border-t border-white/10 pt-8">
+
+                <div>
+                    <p class="text-2xl font-bold text-[#D6B46A]">01</p>
+                    <p class="mt-1 text-xs text-slate-400">Explore options</p>
+                </div>
+
+                <div>
+                    <p class="text-2xl font-bold text-[#D6B46A]">02</p>
+                    <p class="mt-1 text-xs text-slate-400">Calculate affordability</p>
+                </div>
+
+                <div>
+                    <p class="text-2xl font-bold text-[#D6B46A]">03</p>
+                    <p class="mt-1 text-xs text-slate-400">Get expert guidance</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- HERO VISUAL -->
+        <div class="relative">
+
+            <div class="rounded-3xl border border-white/10 bg-white/5 p-4 shadow-2xl backdrop-blur-sm">
+
+                <div class="rounded-2xl bg-[#F8F7F4] p-7 text-[#101F35] md:p-10">
+
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold">Your home journey</span>
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                            Let's begin
+                        </span>
+                    </div>
+
+                    <div class="mt-10 flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#D6B46A]/30 via-[#E9E4D8] to-[#A9B8C9]">
+
+                        <svg viewBox="0 0 300 190" class="h-full w-full" fill="none">
+                            <path d="M35 100 L150 15 L265 100" stroke="#101F35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M65 91 V170 H235 V91" fill="#D6B46A" stroke="#101F35" stroke-width="5"/>
+                            <rect x="125" y="115" width="50" height="55" rx="3" fill="#101F35"/>
+                            <rect x="82" y="110" width="28" height="28" fill="#A9B8C9"/>
+                            <rect x="190" y="110" width="28" height="28" fill="#A9B8C9"/>
+                            <path d="M65 170 H235" stroke="#101F35" stroke-width="5"/>
+                        </svg>
+
+                    </div>
+
+                    <div class="mt-8">
+                        <p class="text-sm text-slate-500">A better way to plan</p>
+                        <h3 class="mt-2 text-2xl font-bold">Make your next move count.</h3>
+                        <p class="mt-3 text-sm leading-6 text-slate-500">
+                            Understand your mortgage possibilities
+                            before taking the next step.
+                        </p>
+                    </div>
+
+                    <a href="#calculator"
+                       class="mt-7 block rounded-xl bg-[#101F35] py-4 text-center text-sm font-semibold text-white transition hover:bg-[#233D5F]">
+                        Start Planning →
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="absolute -bottom-5 -left-5 rounded-xl border border-white/10 bg-[#1D3451] px-5 py-4 shadow-xl">
+                <p class="text-xs text-slate-400">Your journey</p>
+                <p class="mt-1 font-semibold text-[#D6B46A]">Starts with a plan.</p>
+            </div>
+
+        </div>
 
     </div>
 
-</div>
+</section>
+
+
+<!-- INTRODUCTION SECTION -->
+<section id="about" class="mx-auto max-w-7xl px-6 py-24">
+
+    <div class="mx-auto max-w-3xl text-center">
+
+        <p class="text-xs font-bold tracking-[0.25em] text-[#B18B43]">
+            ABOUT KMV
+        </p>
+
+        <h2 class="mt-5 text-3xl font-semibold tracking-tight md:text-4xl">
+            Mortgage guidance, made simpler.
+        </h2>
+
+        <p class="mt-6 leading-8 text-slate-500">
+            Keesha Mortgage Vault brings mortgage options,
+            affordability planning, consultations and document
+            management together in one convenient platform.
+            We help customers make more informed decisions
+            throughout their mortgage journey.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section id="services" class="bg-white py-24">
+
+    <div class="mx-auto max-w-7xl px-6">
+
+        <div class="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+
+            <div>
+                <p class="text-xs font-bold tracking-[0.25em] text-[#B18B43]">
+                    WHAT WE OFFER
+                </p>
+
+                <h2 class="mt-4 text-3xl font-semibold md:text-4xl">
+                    Everything you need, in one place.
+                </h2>
+            </div>
+
+            <p class="max-w-md text-sm leading-7 text-slate-500">
+                From exploring mortgage possibilities to
+                connecting with an advisor, KMV simplifies
+                your entire experience.
+            </p>
+
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">⌂</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Mortgage Options</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Explore different mortgage products and
+                    discover options that suit your requirements.
+                </p>
+
+                <a href="#services" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Explore options →
+                </a>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">▤</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Affordability Calculator</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Estimate your monthly mortgage payments
+                    and understand your financial possibilities.
+                </p>
+
+                <a href="#calculator" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Calculate now →
+                </a>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">◷</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Expert Consultations</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Connect with mortgage advisors and
+                    arrange consultations.
+                </p>
+
+                <a href="#contact" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Book consultation →
+                </a>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">▣</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Document Management</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Upload and manage important mortgage
+                    documents securely through your account.
+                </p>
+
+                <a href="#contact" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Learn more →
+                </a>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">◉</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Customer Dashboard</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Keep track of enquiries, appointments
+                    and your mortgage journey.
+                </p>
+
+                <a href="/accounts/login/" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Access account →
+                </a>
+            </div>
+
+            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+                <span class="text-3xl">✧</span>
+
+                <h3 class="mt-7 text-xl font-semibold">Personalized Guidance</h3>
+
+                <p class="mt-4 text-sm leading-7 text-slate-500">
+                    Submit your enquiries and receive
+                    guidance from our advisory team.
+                </p>
+
+                <a href="#contact" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                    Get in touch →
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALCULATOR INTRODUCTION -->
+<section id="calculator" class="bg-[#F0EDE5] px-6 py-24">
+
+    <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+
+        <div>
+
+            <p class="text-xs font-bold tracking-[0.25em] text-[#A98239]">
+                PLAN WITH CONFIDENCE
+            </p>
+
+            <h2 class="mt-5 text-3xl font-semibold leading-tight md:text-4xl">
+                Know what your future home could cost.
+            </h2>
+
+            <p class="mt-6 leading-8 text-slate-600">
+                Use our mortgage calculator to estimate monthly
+                payments based on your loan amount, interest rate
+                and repayment period.
+            </p>
+
+            <a href="#contact"
+               class="mt-8 inline-block rounded-lg bg-[#101F35] px-7 py-4 font-semibold text-white transition hover:bg-[#233D5F]">
+                Get Started →
+            </a>
+
+        </div>
+
+        <div class="rounded-2xl bg-white p-8 shadow-xl">
+
+            <p class="text-sm font-semibold text-slate-500">
+                MORTGAGE PLANNING
+            </p>
+
+            <h3 class="mt-3 text-2xl font-bold">
+                Take the first step.
+            </h3>
+
+            <div class="mt-8 space-y-5">
+
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <span class="text-sm text-slate-500">Mortgage amount</span>
+                    <span class="font-semibold">Your loan</span>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <span class="text-sm text-slate-500">Interest rate</span>
+                    <span class="font-semibold">Annual rate</span>
+                </div>
+
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <span class="text-sm text-slate-500">Loan duration</span>
+                    <span class="font-semibold">In years</span>
+                </div>
+
+            </div>
+
+            <p class="mt-7 text-xs leading-6 text-slate-400">
+                This is a preview. An interactive mortgage
+                calculator will be implemented separately.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+<section class="bg-[#101F35] px-6 py-20 text-center text-white">
+
+    <p class="text-xs font-bold tracking-[0.25em] text-[#D6B46A]">
+        YOUR NEXT CHAPTER
+    </p>
+
+    <h2 class="mx-auto mt-5 max-w-2xl text-3xl font-semibold md:text-4xl">
+        Ready to take the next step towards your future?
+    </h2>
+
+    <p class="mx-auto mt-5 max-w-xl leading-7 text-slate-400">
+        Start exploring mortgage possibilities and
+        take control of your home financing journey.
+    </p>
+
+    <a href="/accounts/register/"
+       class="mt-9 inline-block rounded-lg bg-[#D6B46A] px-8 py-4 font-semibold text-[#101F35] transition hover:bg-[#E6C985]">
+        Create Your Account →
+    </a>
+
+</section>
 
 {% endblock %}
