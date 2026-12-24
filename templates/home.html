@@ -1,25 +1,27 @@
-
 {% extends 'base.html' %}
 
-{% block title %}
-Home | Keesha Mortgage Vault
-{% endblock %}
+{% block title %}KMV | Tailwind Test{% endblock %}
 
 {% block content %}
 
-<section class="hero">
+<div class="min-h-screen flex items-center justify-center bg-slate-950">
 
-    <h2>Welcome to Keesha Mortgage Vault</h2>
+    <div class="text-center p-10">
 
-    <p>
-        Your trusted partner in finding the right
-        mortgage solutions for your future.
-    </p>
+        <h1 class="text-5xl font-bold text-white mb-5">
+            Keesha Mortgage Vault
+        </h1>
 
-    <button id="exploreBtn">
-        Explore Mortgage Options
-    </button>
+        <p class="text-lg text-slate-400 mb-8">
+            Tailwind CSS is working!
+        </p>
 
-</section>
+        <button class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-8 py-3 rounded-xl transition duration-300">
+            Explore KMV
+        </button>
+
+    </div>
+
+</div>
 
 {% endblock %}
