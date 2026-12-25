@@ -5,6 +5,7 @@ from .models import MortgageProduct
 from .serializers import MortgageProductSerializer
 from .permissions import IsAdminOrReadOnly
 
+from django.shortcuts import render
 
 class MortgageProductViewSet(viewsets.ModelViewSet):
 
@@ -17,3 +18,7 @@ class MortgageProductViewSet(viewsets.ModelViewSet):
             return MortgageProduct.objects.all()
 
         return MortgageProduct.objects.filter(is_active=True)
+
+    
+def mortgage_list_page(request):
+        return render(request, "mortgages.html")

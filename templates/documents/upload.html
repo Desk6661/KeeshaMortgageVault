@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}My Documents | KMV{% endblock %}
+
+{% block content %}
+<section class="min-h-screen bg-[#f8f6f1] py-16 px-6">
+    <div class="max-w-3xl mx-auto">
+
+        <div class="bg-white rounded-2xl shadow-sm p-8">
+            <h1 class="text-3xl font-bold text-[#142b45] mb-3">
+                Upload Documents
+            </h1>
+
+            <form method="POST" enctype="multipart/form-data" class="space-y-5 mt-8">
+                {% csrf_token %}
+
+                {% for field in form %}
+                <div>
+                    <label class="block font-semibold mb-2">{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+                {% endfor %}
+
+                <button class="w-full bg-[#142b45] text-white py-3 rounded-lg">
+                    Upload Document
+                </button>
+            </form>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-8 mt-8">
+            <h2 class="text-2xl font-bold text-[#142b45] mb-5">My Documents</h2>
+
+            {% for document in documents %}
+            <div class="flex justify-between border-b py-4">
+                <div>
+                    <p class="font-semibold">{{ document.title }}</p>
+                    <p class="text-sm text-gray-500">{{ document.get_document_type_display }}</p>
+                </div>
+                <a href="{{ document.file.url }}" target="_blank"
+                   class="text-[#b38b45] font-semibold">View</a>
+            </div>
+            {% empty %}
+            <p class="text-gray-500">No documents uploaded yet.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+{% endblock %}

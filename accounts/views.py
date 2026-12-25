@@ -6,6 +6,11 @@ from django.contrib import messages
 from .forms import RegisterForm, LoginForm
 from .models import CustomerProfile
 
+from mortgages.models import MortgageProduct
+from consultations.models import Consultation
+from enquiries.models import Enquiry
+from documents.models import CustomerDocument
+
 
 def register_view(request):
 
@@ -83,5 +88,13 @@ def logout_view(request):
 
 @login_required
 def dashboard_view(request):
+    user = request.user
 
-    return render(request, "accounts/dashboard.html")
+    context = {
+        "documents": CustomerDocument.objects.filter(user=user),
+        "consultations": Consultation.objects.filter(email=user.email),
+        "enquiries": Enquiry.objects.filter(email=user.email),
+        "mortgage_count": MortgageProduct.objects.filter(is_active=True).count(),
+    }
+
+    return render(request, "accounts/dashboard.html", context)

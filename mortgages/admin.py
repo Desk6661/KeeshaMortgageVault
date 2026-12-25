@@ -27,3 +27,8 @@ class MortgageProductAdmin(admin.ModelAdmin):
     prepopulated_fields = {
         "slug": ("name",)
     }
+
+    list_display = ("name", "loan_type", "interest_rate", "is_active")
+    list_filter = ("loan_type", "is_active")
+    search_fields = ("name", "description")
+    list_editable = ("is_active",)

@@ -1,8 +1,7 @@
-{% load static %}
 
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,126 +10,193 @@
 
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
 
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color .25s ease;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -7px;
+            width: 0;
+            height: 2px;
+            background: #D6B46A;
+            transition: width .25s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        #mobileMenu {
+            transition: opacity .25s ease, transform .25s ease;
+        }
+    </style>
+
     {% block extra_css %}{% endblock %}
 </head>
 
 <body class="bg-[#F8F7F4] text-slate-900 antialiased">
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-[#101F35] text-white shadow-lg">
-        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-[#101F35]/95 text-white shadow-lg backdrop-blur-xl">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
             <a href="/" class="text-2xl font-bold tracking-tight">
                 KMV<span class="text-[#D6B46A]">.</span>
             </a>
 
-            <div class="hidden items-center gap-9 text-sm font-medium md:flex">
-                <a href="/" class="text-[#D6B46A]">Home</a>
-                <a href="#about" class="transition hover:text-[#D6B46A]">About</a>
-                <a href="#services" class="transition hover:text-[#D6B46A]">Services</a>
-                <a href="#calculator" class="transition hover:text-[#D6B46A]">Calculator</a>
-                <a href="#contact" class="transition hover:text-[#D6B46A]">Contact</a>
+            <div class="hidden items-center gap-8 text-sm font-medium lg:flex">
+                <a href="/" class="nav-link hover:text-[#D6B46A]">Home</a>
+                <a href="{% if request.path == '/' %}#about{% else %}/#about{% endif %}" class="nav-link hover:text-[#D6B46A]">About</a>
+                <a href="{% if request.path == '/' %}#services{% else %}/#services{% endif %}" class="nav-link hover:text-[#D6B46A]">Services</a>
+                <a href="/mortgages/" class="nav-link hover:text-[#D6B46A]">Mortgages</a>
+                <a href="{% if request.path == '/' %}#calculator{% else %}/#calculator{% endif %}" class="nav-link hover:text-[#D6B46A]">Calculator</a>
+                <a href="/consultations/book/" class="nav-link hover:text-[#D6B46A]">Consultation</a>
             </div>
 
-            <div class="hidden items-center gap-4 md:flex">
-                <a href="/accounts/login/" class="text-sm font-medium transition hover:text-[#D6B46A]">
-                    Login
-                </a>
+            <div class="hidden items-center gap-4 lg:flex">
+                {% if user.is_authenticated %}
+                    <a href="/accounts/dashboard/" class="text-sm font-medium hover:text-[#D6B46A]">
+                        My Dashboard
+                    </a>
 
-                <a href="/accounts/register/"
-                    class="rounded-lg bg-[#D6B46A] px-5 py-3 text-sm font-semibold text-[#101F35] transition hover:bg-[#E6C985]">
-                    Get Started
-                </a>
+                    <form method="POST" action="/accounts/logout/">
+                        {% csrf_token %}
+                        <button class="rounded-lg border border-white/20 px-4 py-2.5 text-sm transition hover:bg-white/10">
+                            Logout
+                        </button>
+                    </form>
+                {% else %}
+                    <a href="/accounts/login/" class="text-sm font-medium hover:text-[#D6B46A]">
+                        Login
+                    </a>
+
+                    <a href="/accounts/register/"
+                       class="rounded-lg bg-[#D6B46A] px-5 py-3 text-sm font-semibold text-[#101F35] transition hover:-translate-y-0.5 hover:bg-[#E6C985] hover:shadow-lg">
+                        Get Started
+                    </a>
+                {% endif %}
             </div>
 
-            <button id="mobileMenuBtn" class="text-2xl md:hidden" aria-label="Toggle navigation" aria-expanded="false">
+            <button id="mobileMenuBtn"
+                    class="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-xl transition hover:bg-white/10 lg:hidden"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mobileMenu">
                 ☰
             </button>
         </nav>
 
-        <div id="mobileMenu" class="hidden border-t border-white/10 px-6 py-5 md:hidden">
-            <div class="flex flex-col gap-5 text-sm">
-                <a href="/">Home</a>
-                <a href="#about">About</a>
-                <a href="#services">Services</a>
-                <a href="#calculator">Calculator</a>
-                <a href="#contact">Contact</a>
-                <a href="/accounts/login/">Login</a>
-                <a href="/accounts/register/" class="text-[#D6B46A]">Get Started</a>
+        <!-- Mobile Navigation -->
+        <div id="mobileMenu" class="hidden border-t border-white/10 bg-[#101F35] px-6 py-6 lg:hidden">
+            <div class="flex flex-col gap-5 text-sm font-medium">
+                <a href="/" class="hover:text-[#D6B46A]">Home</a>
+                <a href="{% if request.path == '/' %}#about{% else %}/#about{% endif %}" class="hover:text-[#D6B46A]">About</a>
+                <a href="{% if request.path == '/' %}#services{% else %}/#services{% endif %}" class="hover:text-[#D6B46A]">Services</a>
+                <a href="/mortgages/" class="hover:text-[#D6B46A]">Mortgages</a>
+                <a href="{% if request.path == '/' %}#calculator{% else %}/#calculator{% endif %}" class="hover:text-[#D6B46A]">Calculator</a>
+                <a href="/consultations/book/" class="hover:text-[#D6B46A]">Consultation</a>
+
+                <div class="border-t border-white/10 pt-5">
+                    {% if user.is_authenticated %}
+                        <a href="/accounts/dashboard/" class="block py-2 text-[#D6B46A]">My Dashboard</a>
+                        <form method="POST" action="/accounts/logout/">
+                            {% csrf_token %}
+                            <button class="py-2">Logout</button>
+                        </form>
+                    {% else %}
+                        <a href="/accounts/login/" class="block py-2">Login</a>
+                        <a href="/accounts/register/" class="block py-2 text-[#D6B46A]">Get Started →</a>
+                    {% endif %}
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Main content -->
-    <main>
+    <!-- Main Content -->
+    <main class="min-h-[60vh]">
 
         {% if messages %}
-        <div class="mx-auto max-w-7xl px-6 pt-6">
+        <div class="fixed right-5 top-24 z-[100] flex w-[calc(100%-2.5rem)] max-w-sm flex-col gap-3">
             {% for message in messages %}
-            <div class="mb-3 rounded-xl border border-green-200 bg-green-50 px-5 py-4 text-sm text-green-800">
-                {{ message }}
+            <div class="kmv-toast flex items-start justify-between gap-4 rounded-xl border border-white bg-white p-4 shadow-xl">
+                <div class="flex gap-3">
+                    <span class="text-lg text-[#B38B45]">✓</span>
+                    <p class="text-sm text-slate-700">{{ message }}</p>
+                </div>
+                <button type="button" class="toast-close text-slate-400 hover:text-slate-900" aria-label="Dismiss notification">
+                    ✕
+                </button>
             </div>
             {% endfor %}
         </div>
         {% endif %}
 
-        {% block content %}
-        {% endblock %}
+        {% block content %}{% endblock %}
 
     </main>
 
     <!-- Footer -->
     <footer id="contact" class="bg-[#101F35] text-white">
-
-        <div class="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+        <div class="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-3">
 
             <div>
-                <h2 class="text-2xl font-bold">
+                <a href="/" class="text-3xl font-bold">
                     KMV<span class="text-[#D6B46A]">.</span>
-                </h2>
-
-                <p class="mt-4 max-w-sm text-sm leading-7 text-slate-400">
-                    Making mortgage advisory services simpler,
-                    clearer and more accessible for everyone.
+                </a>
+                <p class="mt-5 max-w-sm text-sm leading-7 text-slate-400">
+                    Making mortgage advisory services simpler, clearer and more accessible for everyone.
                 </p>
             </div>
 
             <div>
-                <h3 class="font-semibold text-[#D6B46A]">Quick Links</h3>
-
-                <div class="mt-5 flex flex-col gap-3 text-sm text-slate-300">
-                    <a href="/" class="hover:text-white">Home</a>
-                    <a href="#about" class="hover:text-white">About Us</a>
-                    <a href="#services" class="hover:text-white">Our Services</a>
-                    <a href="#calculator" class="hover:text-white">Mortgage Calculator</a>
+                <h3 class="font-semibold text-[#D6B46A]">Explore</h3>
+                <div class="mt-5 flex flex-col gap-4 text-sm text-slate-300">
+                    <a href="/" class="hover:text-[#D6B46A]">Home</a>
+                    <a href="/mortgages/" class="hover:text-[#D6B46A]">Mortgage Options</a>
+                    <a href="/consultations/book/" class="hover:text-[#D6B46A]">Book Consultation</a>
+                    <a href="/enquiries/" class="hover:text-[#D6B46A]">Contact Us</a>
                 </div>
             </div>
 
             <div>
-                <h3 class="font-semibold text-[#D6B46A]">Get in Touch</h3>
-
+                <h3 class="font-semibold text-[#D6B46A]">Let's talk about your future</h3>
                 <p class="mt-5 text-sm leading-7 text-slate-400">
-                    Have questions about your mortgage options?
-                    Our advisory team is here to help.
+                    Have questions about your mortgage options? Our advisory team is here to help.
                 </p>
-
-                <a href="#services" class="mt-4 inline-block text-sm font-semibold text-[#D6B46A]">
-                    Explore our services →
+                <a href="/enquiries/"
+                   class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#D6B46A] px-5 py-3 text-sm font-semibold text-[#101F35] transition hover:-translate-y-0.5 hover:bg-[#E6C985]">
+                    Contact our team →
                 </a>
             </div>
-
         </div>
 
         <div class="border-t border-white/10 px-6 py-6 text-center text-xs text-slate-500">
             © 2026 Keesha Mortgage Vault. All rights reserved.
         </div>
-
     </footer>
 
     <script src="{% static 'js/main.js' %}"></script>
-
     {% block extra_js %}{% endblock %}
 
 </body>
-
 </html>

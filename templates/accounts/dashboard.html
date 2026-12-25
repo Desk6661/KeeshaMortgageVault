@@ -1,70 +1,347 @@
-{% extends 'base.html' %}
 
-{% block title %}My Dashboard | KMV{% endblock %}
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | Keesha Mortgage Vault{% endblock %}
 
 {% block content %}
 
-<section class="min-h-screen bg-[#F0EDE5] px-6 py-16">
+<div class="min-h-screen bg-[#F4F5F8]">
 
-    <div class="mx-auto max-w-7xl">
+    <div class="mx-auto flex max-w-[1500px]">
 
-        <div class="flex flex-wrap items-center justify-between gap-5">
+        <!-- Sidebar -->
+        <aside class="hidden w-64 shrink-0 border-r border-slate-200 bg-white px-6 py-8 lg:block">
 
-            <div>
-                <p class="text-sm font-semibold text-[#A98239]">
-                    CUSTOMER PORTAL
+            <p class="mb-5 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Workspace
+            </p>
+
+            <nav class="space-y-2">
+                <a href="#overview"
+                   class="flex items-center gap-3 rounded-xl bg-[#101F35] px-4 py-3 text-sm font-semibold text-white">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#documents"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>▤</span> My Documents
+                </a>
+
+                <a href="#consultations"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>◷</span> Consultations
+                </a>
+
+                <a href="/enquiries/"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>✉</span> Enquiries
+                </a>
+            </nav>
+
+            <p class="mb-5 mt-10 text-xs font-bold uppercase tracking-widest text-slate-400">
+                Explore
+            </p>
+
+            <nav class="space-y-2">
+                <a href="/mortgages/"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>⌂</span> Mortgage Options
+                </a>
+
+                <a href="/consultations/book/"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>＋</span> Book Consultation
+                </a>
+
+                <a href="/documents/upload/"
+                   class="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-slate-600 transition hover:bg-slate-100">
+                    <span>↑</span> Upload Documents
+                </a>
+            </nav>
+
+            <div class="mt-16 rounded-2xl bg-[#101F35] p-5 text-white">
+                <p class="text-sm font-semibold">Need assistance?</p>
+                <p class="mt-2 text-xs leading-6 text-slate-300">
+                    Our team is here to help with your mortgage journey.
                 </p>
+                <a href="/enquiries/"
+                   class="mt-4 block rounded-lg bg-[#D6B46A] px-3 py-2 text-center text-xs font-bold text-[#101F35] transition hover:bg-[#E6C985]">
+                    Contact Support
+                </a>
+            </div>
+        </aside>
 
-                <h1 class="mt-2 text-3xl font-bold text-[#101F35]">
-                    Welcome, {{ user.first_name|default:user.username }}!
-                </h1>
+        <!-- Main Dashboard -->
+        <div class="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-10">
 
-                <p class="mt-3 text-slate-500">
-                    Welcome to your Keesha Mortgage Vault dashboard.
-                </p>
+            <!-- Header -->
+            <div id="overview" class="flex flex-wrap items-center justify-between gap-5">
+
+                <div>
+                    <p class="text-sm font-semibold text-[#B38B45]">
+                        CUSTOMER PORTAL
+                    </p>
+
+                    <h1 class="mt-2 text-3xl font-bold tracking-tight text-[#101F35] sm:text-4xl">
+                        Welcome back, {{ request.user.first_name|default:request.user.username }}!
+                    </h1>
+
+                    <p class="mt-2 text-sm text-slate-500">
+                        Here's an overview of your mortgage activity.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-[#F4EBD7] font-bold text-[#94712F]">
+                        {{ request.user.first_name|default:request.user.username|slice:":1"|upper }}
+                    </div>
+                    <div>
+                        <p class="text-sm font-semibold text-[#101F35]">
+                            {{ request.user.first_name|default:request.user.username }}
+                        </p>
+                        <p class="text-xs text-slate-500">Customer Account</p>
+                    </div>
+                </div>
+
             </div>
 
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
+            <!-- Stats -->
+            <div class="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
 
-                <button type="submit"
-                    class="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-[#101F35] transition hover:bg-white">
-                    Logout
-                </button>
-            </form>
+                <div data-reveal class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-slate-500">Mortgage Options</p>
+                        <span class="rounded-lg bg-blue-50 p-2 text-lg">⌂</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-bold text-[#101F35]">{{ mortgage_count }}</p>
+                    <p class="mt-2 text-xs text-slate-400">Available options</p>
+                </div>
+
+                <div data-reveal class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-slate-500">My Documents</p>
+                        <span class="rounded-lg bg-amber-50 p-2 text-lg">▤</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-bold text-[#101F35]">{{ documents.count }}</p>
+                    <p class="mt-2 text-xs text-slate-400">Uploaded documents</p>
+                </div>
+
+                <div data-reveal class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-slate-500">Consultations</p>
+                        <span class="rounded-lg bg-purple-50 p-2 text-lg">◷</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-bold text-[#101F35]">{{ consultations.count }}</p>
+                    <p class="mt-2 text-xs text-slate-400">Booking requests</p>
+                </div>
+
+                <div data-reveal class="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                    <div class="flex items-center justify-between">
+                        <p class="text-sm text-slate-500">Enquiries</p>
+                        <span class="rounded-lg bg-green-50 p-2 text-lg">✉</span>
+                    </div>
+                    <p class="mt-5 text-3xl font-bold text-[#101F35]">{{ enquiries.count }}</p>
+                    <p class="mt-2 text-xs text-slate-400">Submitted enquiries</p>
+                </div>
+
+            </div>
+
+            <!-- Main content grid -->
+            <div class="mt-8 grid gap-6 xl:grid-cols-3">
+
+                <!-- Quick Actions -->
+                <div data-reveal class="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm xl:col-span-2">
+
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h2 class="text-xl font-bold text-[#101F35]">Quick Actions</h2>
+                            <p class="mt-1 text-sm text-slate-500">What would you like to do today?</p>
+                        </div>
+                        <span class="text-2xl">✦</span>
+                    </div>
+
+                    <div class="mt-7 grid gap-4 sm:grid-cols-2">
+
+                        <a href="/mortgages/"
+                           class="group rounded-xl border border-slate-200 p-5 transition hover:border-[#D6B46A] hover:bg-[#FCFAF5]">
+                            <span class="text-2xl">⌂</span>
+                            <h3 class="mt-4 font-semibold text-[#101F35]">Explore Mortgages</h3>
+                            <p class="mt-2 text-sm text-slate-500">Compare available mortgage options.</p>
+                            <p class="mt-4 text-sm font-semibold text-[#B38B45] group-hover:translate-x-1 transition">Explore →</p>
+                        </a>
+
+                        <a href="/consultations/book/"
+                           class="group rounded-xl border border-slate-200 p-5 transition hover:border-[#D6B46A] hover:bg-[#FCFAF5]">
+                            <span class="text-2xl">◷</span>
+                            <h3 class="mt-4 font-semibold text-[#101F35]">Book Consultation</h3>
+                            <p class="mt-2 text-sm text-slate-500">Schedule a conversation with our team.</p>
+                            <p class="mt-4 text-sm font-semibold text-[#B38B45] group-hover:translate-x-1 transition">Book now →</p>
+                        </a>
+
+                        <a href="/documents/upload/"
+                           class="group rounded-xl border border-slate-200 p-5 transition hover:border-[#D6B46A] hover:bg-[#FCFAF5]">
+                            <span class="text-2xl">↑</span>
+                            <h3 class="mt-4 font-semibold text-[#101F35]">Upload Documents</h3>
+                            <p class="mt-2 text-sm text-slate-500">Add documents to your account.</p>
+                            <p class="mt-4 text-sm font-semibold text-[#B38B45] group-hover:translate-x-1 transition">Upload →</p>
+                        </a>
+
+                        <a href="/enquiries/"
+                           class="group rounded-xl border border-slate-200 p-5 transition hover:border-[#D6B46A] hover:bg-[#FCFAF5]">
+                            <span class="text-2xl">✉</span>
+                            <h3 class="mt-4 font-semibold text-[#101F35]">Send an Enquiry</h3>
+                            <p class="mt-2 text-sm text-slate-500">Get answers to your questions.</p>
+                            <p class="mt-4 text-sm font-semibold text-[#B38B45] group-hover:translate-x-1 transition">Contact us →</p>
+                        </a>
+
+                    </div>
+                </div>
+
+                <!-- Account Information -->
+                <div data-reveal class="rounded-2xl bg-[#101F35] p-7 text-white shadow-sm">
+
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#D6B46A]">
+                        Account Profile
+                    </p>
+
+                    <h2 class="mt-4 text-2xl font-bold">Your Details</h2>
+
+                    <div class="mt-7 space-y-5">
+                        <div>
+                            <p class="text-xs text-slate-400">Full Name</p>
+                            <p class="mt-1 text-sm font-medium">
+                                {{ request.user.get_full_name|default:request.user.username }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-400">Email Address</p>
+                            <p class="mt-1 break-all text-sm font-medium">
+                                {{ request.user.email }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs text-slate-400">Username</p>
+                            <p class="mt-1 text-sm font-medium">{{ request.user.username }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 border-t border-white/10 pt-6">
+                        <p class="text-xs leading-6 text-slate-400">
+                            Need to update your information? Contact our team for assistance.
+                        </p>
+                        <a href="/enquiries/"
+                           class="mt-4 inline-block text-sm font-semibold text-[#D6B46A] hover:text-[#E6C985]">
+                            Contact Support →
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Documents -->
+            <div id="documents" data-reveal class="mt-8 rounded-2xl border border-slate-100 bg-white p-7 shadow-sm">
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#101F35]">Recent Documents</h2>
+                        <p class="mt-1 text-sm text-slate-500">Your recently uploaded files.</p>
+                    </div>
+
+                    <a href="/documents/upload/"
+                       class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-[#101F35] transition hover:border-[#D6B46A]">
+                        Manage Documents →
+                    </a>
+                </div>
+
+                <div class="mt-6 divide-y divide-slate-100">
+                    {% for document in documents|slice:":5" %}
+                    <div class="flex flex-wrap items-center justify-between gap-4 py-4">
+                        <div class="flex items-center gap-4">
+                            <span class="rounded-xl bg-[#F4EBD7] p-3 text-lg">▤</span>
+                            <div>
+                                <p class="font-semibold text-[#101F35]">{{ document.title }}</p>
+                                <p class="mt-1 text-xs text-slate-400">
+                                    {{ document.get_document_type_display }} · {{ document.uploaded_at|date:"d M Y" }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <a href="{{ document.file.url }}" target="_blank"
+                           class="text-sm font-semibold text-[#B38B45] hover:underline">
+                            View File ↗
+                        </a>
+                    </div>
+                    {% empty %}
+                    <div class="py-10 text-center">
+                        <p class="text-3xl">▤</p>
+                        <p class="mt-3 font-semibold text-[#101F35]">No documents yet</p>
+                        <p class="mt-2 text-sm text-slate-500">Your uploaded documents will appear here.</p>
+                        <a href="/documents/upload/" class="mt-4 inline-block text-sm font-semibold text-[#B38B45]">
+                            Upload your first document →
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Consultations -->
+            <div id="consultations" data-reveal class="mt-8 rounded-2xl border border-slate-100 bg-white p-7 shadow-sm">
+
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-[#101F35]">Consultation Activity</h2>
+                        <p class="mt-1 text-sm text-slate-500">Track your consultation requests.</p>
+                    </div>
+
+                    <a href="/consultations/book/"
+                       class="rounded-lg bg-[#101F35] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#203E5E]">
+                        + New Booking
+                    </a>
+                </div>
+
+                <div class="mt-6 divide-y divide-slate-100">
+                    {% for consultation in consultations|slice:":5" %}
+                    <div class="flex flex-wrap items-center justify-between gap-4 py-4">
+                        <div>
+                            <p class="font-semibold text-[#101F35]">Consultation Request</p>
+                            <p class="mt-1 text-xs text-slate-400">
+                                Preferred date: {{ consultation.preferred_date|date:"d M Y" }}
+                            </p>
+                        </div>
+
+                        <span class="rounded-full bg-amber-50 px-4 py-2 text-xs font-semibold capitalize text-amber-700">
+                            {{ consultation.get_status_display }}
+                        </span>
+                    </div>
+                    {% empty %}
+                    <div class="py-10 text-center">
+                        <p class="text-3xl">◷</p>
+                        <p class="mt-3 font-semibold text-[#101F35]">No consultations booked</p>
+                        <p class="mt-2 text-sm text-slate-500">Your consultation requests will appear here.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <div class="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6">
+                <div>
+                    <p class="font-semibold text-[#101F35]">Finished for now?</p>
+                    <p class="mt-1 text-sm text-slate-500">Securely sign out of your customer account.</p>
+                </div>
+
+                <form method="POST" action="/accounts/logout/">
+                    {% csrf_token %}
+                    <button class="rounded-lg border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                        Logout
+                    </button>
+                </form>
+            </div>
 
         </div>
-
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
-
-            <div class="rounded-2xl bg-white p-7 shadow-sm">
-                <p class="text-sm text-slate-500">My Profile</p>
-                <h2 class="mt-3 text-xl font-bold">Account Details</h2>
-                <p class="mt-3 text-sm text-slate-500">
-                    {{ user.email }}
-                </p>
-            </div>
-
-            <div class="rounded-2xl bg-white p-7 shadow-sm">
-                <p class="text-sm text-slate-500">Mortgage Services</p>
-                <h2 class="mt-3 text-xl font-bold">Explore Options</h2>
-                <p class="mt-3 text-sm text-slate-500">
-                    Discover available mortgage solutions.
-                </p>
-            </div>
-
-            <div class="rounded-2xl bg-white p-7 shadow-sm">
-                <p class="text-sm text-slate-500">Your Journey</p>
-                <h2 class="mt-3 text-xl font-bold">Get Started</h2>
-                <p class="mt-3 text-sm text-slate-500">
-                    Your customer dashboard is ready.
-                </p>
-            </div>
-
-        </div>
-
     </div>
-
-</section>
+</div>
 
 {% endblock %}

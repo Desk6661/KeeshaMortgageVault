@@ -1,6 +1,5 @@
-
 {% extends 'base.html' %}
-
+{% load static %}
 {% block title %}Keesha Mortgage Vault | Your Home, Your Future{% endblock %}
 
 {% block content %}
@@ -15,7 +14,8 @@
 
         <div>
 
-            <span class="inline-block rounded-full border border-[#D6B46A]/30 bg-[#D6B46A]/10 px-4 py-2 text-xs font-semibold tracking-widest text-[#D6B46A]">
+            <span
+                class="inline-block rounded-full border border-[#D6B46A]/30 bg-[#D6B46A]/10 px-4 py-2 text-xs font-semibold tracking-widest text-[#D6B46A]">
                 YOUR FUTURE STARTS HERE
             </span>
 
@@ -34,12 +34,12 @@
             <div class="mt-10 flex flex-wrap gap-4">
 
                 <a href="#services"
-                   class="rounded-lg bg-[#D6B46A] px-7 py-4 font-semibold text-[#101F35] transition hover:-translate-y-1 hover:bg-[#E6C985]">
+                    class="rounded-lg bg-[#D6B46A] px-7 py-4 font-semibold text-[#101F35] transition hover:-translate-y-1 hover:bg-[#E6C985]">
                     Explore Mortgages →
                 </a>
 
                 <a href="#calculator"
-                   class="rounded-lg border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10">
+                    class="rounded-lg border border-white/30 px-7 py-4 font-semibold transition hover:bg-white/10">
                     Calculate Affordability
                 </a>
 
@@ -80,16 +80,12 @@
                         </span>
                     </div>
 
-                    <div class="mt-10 flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#D6B46A]/30 via-[#E9E4D8] to-[#A9B8C9]">
+                    <div
+                        class="mt-10 flex h-48 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#D6B46A]/30 via-[#E9E4D8] to-[#A9B8C9]">
 
-                        <svg viewBox="0 0 300 190" class="h-full w-full" fill="none">
-                            <path d="M35 100 L150 15 L265 100" stroke="#101F35" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M65 91 V170 H235 V91" fill="#D6B46A" stroke="#101F35" stroke-width="5"/>
-                            <rect x="125" y="115" width="50" height="55" rx="3" fill="#101F35"/>
-                            <rect x="82" y="110" width="28" height="28" fill="#A9B8C9"/>
-                            <rect x="190" y="110" width="28" height="28" fill="#A9B8C9"/>
-                            <path d="M65 170 H235" stroke="#101F35" stroke-width="5"/>
-                        </svg>
+                        <img src="{% static 'images/home.jpe' %}"
+                            alt="A model home with keys and savings, representing the journey to home ownership"
+                            class="h-full w-full rounded-2xl object-cover" />
 
                     </div>
 
@@ -103,7 +99,7 @@
                     </div>
 
                     <a href="#calculator"
-                       class="mt-7 block rounded-xl bg-[#101F35] py-4 text-center text-sm font-semibold text-white transition hover:bg-[#233D5F]">
+                        class="mt-7 block rounded-xl bg-[#101F35] py-4 text-center text-sm font-semibold text-white transition hover:bg-[#233D5F]">
                         Start Planning →
                     </a>
 
@@ -176,7 +172,8 @@
 
         <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">⌂</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Mortgage Options</h3>
@@ -186,12 +183,13 @@
                     discover options that suit your requirements.
                 </p>
 
-                <a href="#services" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
+                <a href="/mortgages" class="mt-7 inline-block text-sm font-semibold text-[#A98239]">
                     Explore options →
                 </a>
             </div>
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">▤</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Affordability Calculator</h3>
@@ -206,7 +204,8 @@
                 </a>
             </div>
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">◷</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Expert Consultations</h3>
@@ -221,7 +220,8 @@
                 </a>
             </div>
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">▣</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Document Management</h3>
@@ -236,7 +236,8 @@
                 </a>
             </div>
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">◉</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Customer Dashboard</h3>
@@ -251,7 +252,8 @@
                 </a>
             </div>
 
-            <div class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
+            <div
+                class="group rounded-2xl border border-slate-200 p-8 transition hover:-translate-y-2 hover:border-[#D6B46A] hover:shadow-xl">
                 <span class="text-3xl">✧</span>
 
                 <h3 class="mt-7 text-xl font-semibold">Personalized Guidance</h3>
@@ -311,21 +313,12 @@
                 <form id="mortgageForm" class="mt-8 space-y-7">
 
                     <div>
-                        <label for="loanAmount"
-                               class="mb-2 block text-sm font-semibold">
+                        <label for="loanAmount" class="mb-2 block text-sm font-semibold">
                             Loan amount (₹)
                         </label>
 
-                        <input
-                            type="number"
-                            id="loanAmount"
-                            value="3000000"
-                            min="1"
-                            max="1000000000"
-                            step="1"
-                            required
-                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
-                        >
+                        <input type="number" id="loanAmount" value="3000000" min="1" max="1000000000" step="1" required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20">
 
                         <p class="mt-2 text-xs text-slate-400">
                             Example: ₹30,00,000
@@ -333,45 +326,25 @@
                     </div>
 
                     <div>
-                        <label for="interestRate"
-                               class="mb-2 block text-sm font-semibold">
+                        <label for="interestRate" class="mb-2 block text-sm font-semibold">
                             Annual interest rate (%)
                         </label>
 
-                        <input
-                            type="number"
-                            id="interestRate"
-                            value="8.5"
-                            min="0"
-                            max="100"
-                            step="0.1"
-                            required
-                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
-                        >
+                        <input type="number" id="interestRate" value="8.5" min="0" max="100" step="0.1" required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20">
                     </div>
 
                     <div>
-                        <label for="loanTenure"
-                               class="mb-2 block text-sm font-semibold">
+                        <label for="loanTenure" class="mb-2 block text-sm font-semibold">
                             Loan tenure (years)
                         </label>
 
-                        <input
-                            type="number"
-                            id="loanTenure"
-                            value="20"
-                            min="1"
-                            max="50"
-                            step="1"
-                            required
-                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20"
-                        >
+                        <input type="number" id="loanTenure" value="20" min="1" max="50" step="1" required
+                            class="w-full rounded-xl border border-slate-200 px-4 py-4 outline-none transition focus:border-[#B18B43] focus:ring-2 focus:ring-[#D6B46A]/20">
                     </div>
 
-                    <button
-                        type="submit"
-                        class="w-full rounded-xl bg-[#101F35] py-4 font-semibold text-white transition hover:bg-[#233D5F] hover:shadow-lg"
-                    >
+                    <button type="submit"
+                        class="w-full rounded-xl bg-[#101F35] py-4 font-semibold text-white transition hover:bg-[#233D5F] hover:shadow-lg">
                         Calculate Monthly EMI →
                     </button>
 
@@ -386,8 +359,7 @@
                     YOUR ESTIMATED MONTHLY EMI
                 </p>
 
-                <h3 id="emiResult"
-                    class="mt-4 text-4xl font-bold text-[#D6B46A] md:text-5xl">
+                <h3 id="emiResult" class="mt-4 text-4xl font-bold text-[#D6B46A] md:text-5xl">
                     ₹26,035
                 </h3>
 
@@ -475,7 +447,7 @@
     </p>
 
     <a href="/accounts/register/"
-       class="mt-9 inline-block rounded-lg bg-[#D6B46A] px-8 py-4 font-semibold text-[#101F35] transition hover:bg-[#E6C985]">
+        class="mt-9 inline-block rounded-lg bg-[#D6B46A] px-8 py-4 font-semibold text-[#101F35] transition hover:bg-[#E6C985]">
         Create Your Account →
     </a>
 

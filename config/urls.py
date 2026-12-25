@@ -31,6 +31,13 @@ urlpatterns = [
 
     # REST API
     path("api/", include("mortgages.api_urls")),
+
+    path("mortgages/", include("mortgages.website_urls")),
+
+    path("consultations/", include("consultations.urls")),
+    path("enquiries/", include("enquiries.urls")),
+
+    path("documents/", include("documents.urls")),
 ]
 
 
